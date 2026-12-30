@@ -114,6 +114,7 @@
         <a href="#section_certifications" class="drawer-nav-link" data-i18n="nav_certifications">Sertifikat</a>
         <a href="#section_portfolios" class="drawer-nav-link" data-i18n="nav_apps">Aplikasi</a>
         <a href="#section_gallery" class="drawer-nav-link" data-i18n="nav_gallery">Galeri</a>
+        <a href="arsip.html" class="drawer-nav-link" data-i18n="nav_archive">Arsip Lengkap (105 Tampilan)</a>
         <a href="#section_contact" class="drawer-nav-link" data-i18n="nav_contact">Kontak</a>
       </nav>
 
@@ -288,7 +289,7 @@
 
           <div class="services-visual reveal-item" aria-label="Cuplikan karya kemasan 3D asli">
             <div class="services-visual-ring" aria-hidden="true"></div>
-            <figure class="showcase-frame showcase-frame--main">
+            <figure class="showcase-frame showcase-frame--main protected-media">
               <img
                 src="assets/images/box-3d-nurziya-noirgold.webp"
                 alt="Mockup 3D kemasan kotak Nurziya Bakery edisi Noir Royale & Gold"
@@ -296,10 +297,11 @@
                 height="600"
                 loading="lazy"
                 decoding="async"
+                draggable="false"
               />
               <figcaption data-i18n="services_caption_1">Nurziya Bakery: Kemasan 3D 24x12x6 cm (300 DPI CMYK)</figcaption>
             </figure>
-            <figure class="showcase-frame showcase-frame--inset">
+            <figure class="showcase-frame showcase-frame--inset protected-media">
               <img
                 src="assets/images/box-3d-serbu.webp"
                 alt="Mockup 3D kemasan kotak Serbu Bakery 20x20x6 cm"
@@ -307,6 +309,7 @@
                 height="600"
                 loading="lazy"
                 decoding="async"
+                draggable="false"
               />
               <figcaption data-i18n="services_caption_2">Serbu Bakery: Dieline &amp; Mockup 3D</figcaption>
             </figure>
@@ -449,6 +452,20 @@
         </div>
 
         <div class="gallery-grid" id="gallery-grid"></div>
+
+        <div class="archive-cta-box reveal-item">
+          <div class="archive-cta-copy">
+            <p class="accent-eyebrow accent-eyebrow--on-dark" data-i18n="archive_banner_eyebrow">ARSIP VISUAL PENUH</p>
+            <h3 class="archive-cta-title" data-i18n="archive_banner_title">Lihat Seluruh 105 Tampilan Karya &amp; Dieline Ber-Watermark</h3>
+            <p class="archive-cta-desc" data-i18n="archive_banner_desc">
+              Buka galeri arsip lengkap langsung di website ini untuk melihat semua dieline cetak datar, 10 stiker UMKM satuan, 12 materi RSC, hingga seluruh varian kemasan 3D tanpa keluar situs.
+            </p>
+          </div>
+          <a href="arsip.html" class="orange-pill-btn" id="open-full-archive-btn">
+            <span data-i18n="archive_banner_cta">Buka Arsip Lengkap</span>
+            <span class="btn-arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
       </div>
     </section>
 
@@ -621,6 +638,7 @@
             <li><a href="#section_certifications" data-i18n="nav_certifications">Sertifikat</a></li>
             <li><a href="#section_portfolios" data-i18n="nav_apps">Aplikasi</a></li>
             <li><a href="#section_gallery" data-i18n="nav_gallery">Galeri</a></li>
+            <li><a href="arsip.html" data-i18n="nav_archive">Arsip Lengkap (105 Tampilan)</a></li>
           </ul>
         </div>
 
@@ -718,7 +736,7 @@
           </button>
         </div>
 
-        <div class="lightbox-stage">
+        <div class="lightbox-stage protected-media">
           <div class="lightbox-state" id="lightbox-loader" hidden>
             <span data-i18n="lightbox_loading">Memuat gambar...</span>
           </div>
@@ -726,7 +744,7 @@
             <p data-i18n="lightbox_error_text">Gambar tidak dapat dimuat saat ini.</p>
             <button type="button" class="orange-pill-btn orange-pill-btn--sm" id="lightbox-retry" data-i18n="lightbox_retry">Muat Ulang Gambar</button>
           </div>
-          <img id="lightbox-img" src="" alt="" decoding="async" />
+          <img id="lightbox-img" src="" alt="" decoding="async" draggable="false" />
 
           <button type="button" class="lightbox-nav prev" id="lightbox-prev" aria-label="Slide sebelumnya">‹</button>
           <button type="button" class="lightbox-nav next" id="lightbox-next" aria-label="Slide berikutnya">›</button>
@@ -760,6 +778,9 @@
     </div>
   </dialog>
 
+  <div class="protect-toast" id="protect-toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="data.js" defer></script>
   <script src="app.js" defer></script>
 </body>
 </html>
