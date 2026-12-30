@@ -3,37 +3,43 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Syahreza Muharman | Designer &amp; Software Developer</title>
+  <title>syahreza.com | Syahreza Muharman Portfolio</title>
   <meta name="description" content="Portofolio resmi Syahreza Muharman: 18 seri kemasan 3D &amp; dieline 300 DPI, 10 kampanye visual &amp; identitas brand, 12 aplikasi GitHub, dan 8 sertifikat resmi." />
-  <meta property="og:title" content="Syahreza Muharman | Designer &amp; Software Developer" />
+  <meta property="og:title" content="syahreza.com | Syahreza Muharman Portfolio" />
   <meta property="og:description" content="40 karya terverifikasi lintas kemasan 3D siap cetak, kalender 2027, branding UMKM, serta aplikasi mobile, desktop, dan web oleh Syahreza Muharman." />
   <meta property="og:type" content="website" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23162660'/%3E%3Ctext x='18' y='45' fill='%23F1E4D1' font-family='sans-serif' font-size='36' font-weight='700'%3ES%3C/text%3E%3Ccircle cx='46' cy='42' r='6' fill='%23FF014F'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/png" href="assets/images/logo-syahreza-dark.png" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Rajdhani:wght@500;600;700&family=Rubik:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <a href="#main-content" class="skip-link" data-i18n="skip_to_content">Loncat ke konten utama</a>
 
-  <!-- Sticky Header (Transparent -> Deep Royal Navy #081546 on scroll) -->
+  <!-- Sticky Header (Exact napa.ituaku.com structure: Logo + 8 Links + 3 Socials + Menu Button) -->
   <header class="site-header" id="site-header">
     <div class="container header-inner">
-      <a href="#section_home" class="brand-mark" aria-label="Syahreza Muharman Beranda">
-        <span class="brand-text">syahreza</span><span class="brand-accent">.</span>
+      <a href="#section_home" class="brand-mark" aria-label="syahreza.com Beranda">
+        <img
+          src="assets/images/logo-syahreza-dark.png"
+          alt="syahreza.com"
+          width="140"
+          height="40"
+          class="brand-logo-img"
+        />
       </a>
 
       <nav class="desktop-nav" aria-label="Navigasi utama">
         <a href="#section_home" class="nav-link is-active" data-nav="section_home" data-i18n="nav_home">Beranda</a>
         <a href="#section_about" class="nav-link" data-nav="section_about" data-i18n="nav_about">Tentang</a>
         <a href="#section_services" class="nav-link" data-nav="section_services" data-i18n="nav_services">Layanan</a>
+        <a href="#section_expertise" class="nav-link" data-nav="section_expertise" data-i18n="nav_expertise">Keahlian</a>
         <a href="#section_experiences" class="nav-link" data-nav="section_experiences" data-i18n="nav_experiences">Pengalaman</a>
         <a href="#section_certifications" class="nav-link" data-nav="section_certifications" data-i18n="nav_certifications">Sertifikat</a>
         <a href="#section_portfolios" class="nav-link" data-nav="section_portfolios" data-i18n="nav_apps">Aplikasi</a>
         <a href="#section_gallery" class="nav-link" data-nav="section_gallery" data-i18n="nav_gallery">Galeri</a>
-        <a href="#section_contact" class="nav-link" data-nav="section_contact" data-i18n="nav_contact">Kontak</a>
       </nav>
 
       <div class="header-actions">
@@ -74,12 +80,18 @@
     </div>
   </header>
 
-  <!-- Offcanvas Slide-Over Drawer (#141414) -->
+  <!-- Offcanvas Slide-Over Drawer (#121214) -->
   <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
   <aside class="offcanvas-drawer" id="offcanvas-drawer" aria-label="Menu samping" hidden>
     <div class="drawer-head">
-      <a href="#section_home" class="brand-mark drawer-nav-link" aria-label="Beranda Syahreza">
-        <span class="brand-text">syahreza</span><span class="brand-accent">.</span>
+      <a href="#section_home" class="brand-mark drawer-nav-link" aria-label="Beranda syahreza.com">
+        <img
+          src="assets/images/logo-syahreza-light.png"
+          alt="syahreza.com"
+          width="136"
+          height="39"
+          class="brand-logo-img"
+        />
       </a>
       <button type="button" class="drawer-close" id="drawer-close" aria-label="Tutup menu">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
@@ -113,19 +125,19 @@
       </div>
 
       <div class="drawer-socials">
-        <a href="https://www.instagram.com/syahrezaa.zaa/" target="_blank" rel="noopener noreferrer" class="social-circle" aria-label="Instagram">
+        <a href="https://www.instagram.com/syahrezaa.zaa/" target="_blank" rel="noopener noreferrer" class="social-circle social-circle--dark" aria-label="Instagram">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <rect x="2" y="2" width="20" height="20" rx="5"></rect>
             <circle cx="12" cy="12" r="4"></circle>
             <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle>
           </svg>
         </a>
-        <a href="https://github.com/syahreza-za" target="_blank" rel="noopener noreferrer" class="social-circle" aria-label="GitHub">
+        <a href="https://github.com/syahreza-za" target="_blank" rel="noopener noreferrer" class="social-circle social-circle--dark" aria-label="GitHub">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"></path>
           </svg>
         </a>
-        <a href="https://www.linkedin.com/in/syahreza-muharman-430714303" target="_blank" rel="noopener noreferrer" class="social-circle" aria-label="LinkedIn">
+        <a href="https://www.linkedin.com/in/syahreza-muharman-430714303" target="_blank" rel="noopener noreferrer" class="social-circle social-circle--dark" aria-label="LinkedIn">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"></path>
             <rect x="2" y="9" width="4" height="12"></rect>
@@ -137,18 +149,18 @@
   </aside>
 
   <main id="main-content">
-    <!-- 1. Hero Section (3-column editorial split + cutout portrait + dual-stroke bottom typography) -->
+    <!-- 1. Hero Section (Exact napa.ituaku.com 3-column split + cutout portrait + dual-stroke bottom typography) -->
     <section class="hero-section" id="section_home">
       <div class="container hero-grid">
         <div class="hero-left">
           <p class="hero-kicker" data-i18n="hero_kicker">HALO SAYA</p>
           <h1 class="hero-name">Syahreza<br />Muharman</h1>
           <div class="hero-ctas">
-            <a href="#section_about" class="cream-btn" id="hero-cta-about">
+            <a href="#section_about" class="primary-pill-btn" id="hero-cta-about">
               <span data-i18n="hero_cta_about">Tentang Saya</span>
               <span class="btn-arrow" aria-hidden="true">→</span>
             </a>
-            <a href="#section_gallery" class="ghost-btn" id="hero-cta-gallery" data-i18n="hero_cta_gallery">
+            <a href="#section_gallery" class="outline-pill-btn" id="hero-cta-gallery" data-i18n="hero_cta_gallery">
               Lihat 40 Karya
             </a>
           </div>
@@ -207,7 +219,7 @@
         </div>
       </div>
 
-      <!-- Dual-stroke outlined display signature (napa.ituaku.com aesthetic, zero infinite loop) -->
+      <!-- Dual-stroke outlined display signature (exact napa.ituaku.com aesthetic in Charcoal + Brand Orange) -->
       <div class="hero-watermark-wrap" aria-hidden="true">
         <p class="hero-watermark hero-watermark--back">DESIGNER &amp; DEV</p>
         <p class="hero-watermark hero-watermark--front">DESIGNER &amp; DEV</p>
@@ -221,7 +233,7 @@
       </div>
     </section>
 
-    <!-- 3. About Me & Key Verified Stat Stack (2-col with single crimson radial orb) -->
+    <!-- 3. About Me & Key Verified Stat Stack (2-col with single orange radial orb) -->
     <section class="section-pad about-section" id="section_about">
       <div class="container about-grid">
         <div class="about-stats-col">
@@ -247,7 +259,7 @@
         </div>
 
         <div class="about-copy-col reveal-item">
-          <p class="coral-eyebrow" data-i18n="about_eyebrow">TENTANG SAYA</p>
+          <p class="accent-eyebrow" data-i18n="about_eyebrow">TENTANG SAYA</p>
           <h2 class="section-title" data-i18n="about_title">Ketelitian Prepress Cetak Bertemu Rekayasa Perangkat Lunak</h2>
           <p class="body-text" data-i18n="about_p1">
             Saya Syahreza Muharman, mahasiswa Bachelor of Computer Science (Honours) di Multimedia University (MMU) sekaligus lulusan SMK Multi Karya jurusan Multimedia yang pernah magang sebagai Graphic Designer di Upper Digital Agency Indonesia.
@@ -263,11 +275,11 @@
       </div>
     </section>
 
-    <!-- 4. Services Section (Numbered dark cards left + real packaging showcase right) -->
+    <!-- 4. Services Section (Numbered stacked cards left + real packaging showcase right) -->
     <section class="section-pad services-section" id="section_services">
       <div class="container">
         <div class="section-center-head reveal-item">
-          <p class="coral-eyebrow" data-i18n="services_eyebrow">LAYANAN TERSEDIA</p>
+          <p class="accent-eyebrow" data-i18n="services_eyebrow">LAYANAN TERSEDIA</p>
           <h2 class="section-title" data-i18n="services_title">Solusi Desain Cetak &amp; Produk Digital</h2>
         </div>
 
@@ -303,7 +315,7 @@
       </div>
     </section>
 
-    <!-- 5. Expertise / Keahlian Utama (2-col crimson horizontal bars with factual scope labels) -->
+    <!-- 5. Expertise / Keahlian Utama (2-col orange horizontal bars + inline line-dot motif) -->
     <section class="section-pad expertise-section" id="section_expertise">
       <div class="container">
         <div class="section-inline-head reveal-item">
@@ -315,7 +327,7 @@
       </div>
     </section>
 
-    <!-- 6. Experiences & Education (Dark hover-glow cards with working filter tabs) -->
+    <!-- 6. Experiences & Education (2-col hover cards with working filter tabs) -->
     <section class="section-pad experiences-section" id="section_experiences">
       <div class="container">
         <div class="section-bar-head reveal-item">
@@ -335,7 +347,7 @@
       </div>
     </section>
 
-    <!-- 7. Certifications & Awards (Split featured viewer + interactive list of all 8 verified certificates) -->
+    <!-- 7. Certifications & Awards (Split featured viewer left + stacked 8 certificates right) -->
     <section class="section-pad certs-section" id="section_certifications">
       <div class="container">
         <div class="section-bar-head reveal-item">
@@ -354,19 +366,19 @@
       </div>
     </section>
 
-    <!-- 8. Software Projects / GitHub Archive (#2A3B77 elevated navy 2-col cards) -->
+    <!-- 8. Software Projects / GitHub Archive (Elevated #18181B charcoal 2-col cards) -->
     <section class="section-pad software-section" id="section_portfolios">
       <div class="container">
         <div class="section-bar-head reveal-item">
           <div class="section-icon-title">
-            <span class="title-crimson-icon" aria-hidden="true">
+            <span class="title-accent-icon" aria-hidden="true">
               <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <polyline points="16 18 22 12 16 6"></polyline>
                 <polyline points="8 6 2 12 8 18"></polyline>
               </svg>
             </span>
             <div>
-              <p class="coral-eyebrow" data-i18n="apps_eyebrow">ARSIP REPOSITORI GITHUB</p>
+              <p class="accent-eyebrow" data-i18n="apps_eyebrow">ARSIP REPOSITORI GITHUB</p>
               <h2 class="section-title" data-i18n="apps_title">Proyek Aplikasi &amp; Perangkat Lunak</h2>
             </div>
           </div>
@@ -377,7 +389,7 @@
               <input
                 type="search"
                 id="software-search"
-                class="navy-input"
+                class="brand-input"
                 placeholder="Cari aplikasi atau teknologi..."
                 data-i18n-placeholder="apps_search_placeholder"
                 autocomplete="off"
@@ -399,7 +411,7 @@
     <section class="section-pad tools-section" aria-label="Perangkat lunak dan platform yang digunakan">
       <div class="container">
         <div class="section-center-head reveal-item">
-          <p class="coral-eyebrow" data-i18n="tools_eyebrow">PERANGKAT &amp; PLATFORM</p>
+          <p class="accent-eyebrow" data-i18n="tools_eyebrow">PERANGKAT &amp; PLATFORM</p>
           <h2 class="section-title" data-i18n="tools_title">Alur Kerja Desain &amp; Pengembangan</h2>
         </div>
 
@@ -412,7 +424,7 @@
       <div class="container">
         <div class="section-bar-head reveal-item">
           <div>
-            <p class="coral-eyebrow" data-i18n="gallery_eyebrow">GALERI KARYA VISUAL</p>
+            <p class="accent-eyebrow" data-i18n="gallery_eyebrow">GALERI KARYA VISUAL</p>
             <h2 class="section-title" data-i18n="gallery_title">Kemasan 3D, Kampanye &amp; Branding</h2>
           </div>
 
@@ -422,7 +434,7 @@
               <input
                 type="search"
                 id="gallery-search"
-                class="navy-input"
+                class="brand-input"
                 placeholder="Cari bakery, kalender, dieline..."
                 data-i18n-placeholder="gallery_search_placeholder"
                 autocomplete="off"
@@ -444,7 +456,7 @@
     <section class="section-pad contact-section" id="section_contact">
       <div class="container">
         <div class="cta-headline-strip reveal-item">
-          <p class="coral-eyebrow" data-i18n="contact_eyebrow">DISKUSI PROYEK</p>
+          <p class="accent-eyebrow" data-i18n="contact_eyebrow">DISKUSI PROYEK</p>
           <h2 class="cta-strip-title" data-i18n="contact_title">Punya kebutuhan kemasan 3D, kalender 2027, website, atau aplikasi?</h2>
         </div>
 
@@ -519,7 +531,7 @@
                     type="text"
                     id="contact-name"
                     name="name"
-                    class="navy-input"
+                    class="brand-input"
                     placeholder="Nama lengkap Anda"
                     data-i18n-placeholder="form_name_placeholder"
                     autocomplete="name"
@@ -534,7 +546,7 @@
                     type="email"
                     id="contact-email"
                     name="email"
-                    class="navy-input"
+                    class="brand-input"
                     placeholder="email@domain.com"
                     data-i18n-placeholder="form_email_placeholder"
                     autocomplete="email"
@@ -555,7 +567,7 @@
                   id="contact-message"
                   name="message"
                   rows="4"
-                  class="navy-input navy-textarea"
+                  class="brand-input brand-textarea"
                   placeholder="Ceritakan ukuran kotak, target cetak, ide website, atau aplikasi Anda..."
                   data-i18n-placeholder="form_message_placeholder"
                   required
@@ -563,7 +575,7 @@
                 <span class="field-error" id="error-message" role="alert"></span>
               </div>
 
-              <button type="submit" class="cream-btn cream-btn--full" id="contact-submit">
+              <button type="submit" class="primary-pill-btn primary-pill-btn--full" id="contact-submit">
                 <span data-i18n="form_submit">Siapkan Draft Email</span>
                 <span class="btn-arrow" aria-hidden="true">→</span>
               </button>
@@ -576,13 +588,21 @@
     </section>
   </main>
 
-  <!-- 12. Dark Editorial Footer (#141414) -->
+  <!-- 12. Dark Editorial Footer (#121214, exact napa.ituaku.com footer layout) -->
   <footer class="site-footer">
     <div class="container">
       <div class="footer-grid">
         <div class="footer-brand-col">
-          <a href="#section_home" class="brand-mark brand-mark--lg">
-            <span class="brand-text">syahreza</span><span class="brand-accent">.</span>
+          <a href="#section_home" class="brand-mark" aria-label="syahreza.com Beranda">
+            <img
+              src="assets/images/logo-syahreza-light.png"
+              alt="syahreza.com"
+              width="160"
+              height="46"
+              loading="lazy"
+              decoding="async"
+              class="brand-logo-img brand-logo-img--footer"
+            />
           </a>
           <p class="footer-tagline" data-i18n="footer_tagline">
             Merancang kemasan 3D siap cetak, identitas brand, dan aplikasi lintas platform dari konsep hingga produksi.
@@ -635,19 +655,19 @@
             </li>
           </ul>
           <div class="social-row">
-            <a href="https://www.instagram.com/syahrezaa.zaa/" target="_blank" rel="noopener noreferrer" class="social-circle" aria-label="Instagram">
+            <a href="https://www.instagram.com/syahrezaa.zaa/" target="_blank" rel="noopener noreferrer" class="social-circle social-circle--dark" aria-label="Instagram">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <rect x="2" y="2" width="20" height="20" rx="5"></rect>
                 <circle cx="12" cy="12" r="4"></circle>
                 <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle>
               </svg>
             </a>
-            <a href="https://github.com/syahreza-za" target="_blank" rel="noopener noreferrer" class="social-circle" aria-label="GitHub">
+            <a href="https://github.com/syahreza-za" target="_blank" rel="noopener noreferrer" class="social-circle social-circle--dark" aria-label="GitHub">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"></path>
               </svg>
             </a>
-            <a href="https://www.linkedin.com/in/syahreza-muharman-430714303" target="_blank" rel="noopener noreferrer" class="social-circle" aria-label="LinkedIn">
+            <a href="https://www.linkedin.com/in/syahreza-muharman-430714303" target="_blank" rel="noopener noreferrer" class="social-circle social-circle--dark" aria-label="LinkedIn">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"></path>
                 <rect x="2" y="9" width="4" height="12"></rect>
@@ -659,7 +679,7 @@
       </div>
 
       <div class="copyright-bar">
-        <p>&copy; 2026 Syahreza Muharman. <span data-i18n="footer_rights">Seluruh hak cipta dilindungi.</span></p>
+        <p>&copy; 2026 syahreza.com | Syahreza Muharman. <span data-i18n="footer_rights">Seluruh hak cipta dilindungi.</span></p>
         <p class="copyright-source" data-i18n="footer_source">40 Karya Asli &amp; 8 Sertifikat Terverifikasi</p>
       </div>
     </div>
@@ -704,7 +724,7 @@
           </div>
           <div class="lightbox-state lightbox-state--error" id="lightbox-error" hidden role="alert">
             <p data-i18n="lightbox_error_text">Gambar tidak dapat dimuat saat ini.</p>
-            <button type="button" class="cream-btn cream-btn--sm" id="lightbox-retry" data-i18n="lightbox_retry">Muat Ulang Gambar</button>
+            <button type="button" class="orange-pill-btn orange-pill-btn--sm" id="lightbox-retry" data-i18n="lightbox_retry">Muat Ulang Gambar</button>
           </div>
           <img id="lightbox-img" src="" alt="" decoding="async" />
 
@@ -716,7 +736,7 @@
       </div>
 
       <div class="lightbox-info-col">
-        <span class="coral-eyebrow" id="lightbox-cat"></span>
+        <span class="accent-eyebrow accent-eyebrow--on-dark" id="lightbox-cat"></span>
         <h3 class="lightbox-title" id="lightbox-title"></h3>
 
         <div class="lightbox-block">
@@ -731,7 +751,7 @@
 
         <div class="lightbox-foot">
           <span class="lightbox-year" id="lightbox-year"></span>
-          <button type="button" class="cream-btn cream-btn--sm" id="lightbox-discuss-btn">
+          <button type="button" class="orange-pill-btn orange-pill-btn--sm" id="lightbox-discuss-btn">
             <span data-i18n="modal_discuss">Diskusikan Proyek Serupa</span>
             <span class="btn-arrow" aria-hidden="true">→</span>
           </button>
