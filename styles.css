@@ -1637,17 +1637,53 @@ button:disabled,
   background: var(--bg-surface);
   border: 1px solid var(--border-light);
   border-radius: var(--radius-md);
-  padding: 18px 20px;
+  padding: 16px 18px;
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  gap: 12px;
+  transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.cert-row-card.is-selected,
 .cert-row-card:hover {
   border-color: var(--orange);
   box-shadow: 0 8px 20px rgba(18, 18, 20, 0.06);
+}
+
+.cert-row-card.is-selected {
+  border-color: var(--orange);
+  border-width: 2px;
+  background: var(--orange-soft);
+  box-shadow: 0 8px 22px rgba(255, 91, 38, 0.12);
+}
+
+.cert-row-trigger {
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.cert-row-trigger:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 4px;
+  border-radius: 8px;
+}
+
+.cert-active-badge {
+  flex-shrink: 0;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-dark);
+  color: var(--ink-white);
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
 }
 
 .cert-row-main {

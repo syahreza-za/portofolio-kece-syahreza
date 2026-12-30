@@ -49,7 +49,8 @@ const I18N = {
     filter_education: "Pendidikan",
     certs_title: "Sertifikasi & Penghargaan",
     cert_view_btn: "Perbesar Sertifikat",
-    cert_select_btn: "Pratinjau",
+    cert_select_btn: "Tampilkan Pratinjau",
+    cert_active_badge: "Ditampilkan",
     copy_id: "Salin ID",
     copied_id: "ID Tersalin",
     apps_eyebrow: "ARSIP REPOSITORI GITHUB",
@@ -156,7 +157,8 @@ const I18N = {
     filter_education: "Education",
     certs_title: "Certifications & Awards",
     cert_view_btn: "Inspect Full Scan",
-    cert_select_btn: "Preview",
+    cert_select_btn: "Show Preview",
+    cert_active_badge: "Viewing",
     copy_id: "Copy ID",
     copied_id: "ID Copied",
     apps_eyebrow: "GITHUB REPOSITORY ARCHIVE",
@@ -678,7 +680,7 @@ function renderCertificates() {
   certSpotlight.innerHTML = `
     <article class="cert-spotlight-card">
       <button type="button" class="cert-spotlight-img-btn protected-media" data-open-modal="${spotlightItem.id}" aria-label="${escapeHtml(spotlightItem.title[currentLang])}">
-        <img src="${spotlightItem.cover}" alt="${escapeHtml(spotlightItem.title[currentLang])}" width="800" height="600" loading="lazy" decoding="async" draggable="false" />
+        <img src="${spotlightItem.cover}" alt="${escapeHtml(spotlightItem.title[currentLang])}" width="800" height="600" loading="eager" decoding="async" draggable="false" />
       </button>
       <div class="cert-spotlight-body">
         <span class="coral-eyebrow">${escapeHtml(spotlightItem.issuer)}</span>
@@ -701,15 +703,16 @@ function renderCertificates() {
       const selected = cert.id === spotlightItem.id;
       return `
         <article class="cert-row-card ${selected ? "is-selected" : ""}">
-          <div class="cert-row-main">
+          <button type="button" class="cert-row-trigger" data-select-cert="${cert.id}" aria-pressed="${String(selected)}">
             <div>
               <p class="cert-issuer">${escapeHtml(cert.issuer)}</p>
               <h3 class="cert-name">${escapeHtml(cert.title[currentLang])}</h3>
               <p class="cert-date-code">${escapeHtml(cert.date[currentLang])} | ID: ${escapeHtml(cert.code)}</p>
             </div>
-          </div>
+            ${selected ? `<span class="cert-active-badge">${escapeHtml(t("cert_active_badge"))}</span>` : ""}
+          </button>
           <div class="cert-row-actions">
-            <button type="button" class="subtle-btn" data-select-cert="${cert.id}">${escapeHtml(t("cert_select_btn"))}</button>
+            <button type="button" class="subtle-btn" data-select-cert="${cert.id}" aria-pressed="${String(selected)}">${escapeHtml(selected ? t("cert_active_badge") : t("cert_select_btn"))}</button>
             <button type="button" class="subtle-btn" data-open-modal="${cert.id}">${escapeHtml(t("cert_view_btn"))}</button>
             <button type="button" class="subtle-btn" data-copy-cert="${escapeHtml(cert.code)}">
               <span>${escapeHtml(t("copy_id"))}</span>
@@ -989,6 +992,25 @@ lightboxRetry.addEventListener("click", () => {
   loadModalImage(retrySrc, `${activeModalItem.title[currentLang]} | ${slide.label[currentLang]}`);
 });
 
+function isActiveCertificate() {
+  return activeModalItem && CERTIFICATES.some((c) => c.id === activeModalItem.id);
+}
+
+function stepCertificateModal(delta) {
+  const pool =
+    currentCertFilter === "all"
+      ? CERTIFICATES
+      : CERTIFICATES.filter((c) => c.group === currentCertFilter);
+  if (pool.length <= 1) return;
+  const curIdx = pool.findIndex((c) => c.id === activeModalItem.id);
+  const nextCert = pool[(curIdx + delta + pool.length) % pool.length];
+  activeModalItem = nextCert;
+  selectedCertId = nextCert.id;
+  activeSlideIndex = 0;
+  renderCertificates();
+  renderModalContent();
+}
+
 function setSlide(idx) {
   if (!activeModalItem) return;
   const total = activeModalItem.slides.length;
@@ -1002,33 +1024,47 @@ function renderModalSlide() {
   loadModalImage(slide.src, `${item.title[currentLang]} | ${slide.label[currentLang]}`);
 
   const isVisual = VISUAL_WORKS.some((w) => w.id === item.id);
+  let hasNav = false;
   if (isVisual) {
     const idx = VISUAL_WORKS.findIndex((w) => w.id === item.id) + 1;
     lightboxCounter.textContent =
       currentLang === "id"
         ? `Karya ${idx}/${VISUAL_WORKS.length} | Slide ${activeSlideIndex + 1}/${item.slides.length}`
         : `Work ${idx}/${VISUAL_WORKS.length} | Slide ${activeSlideIndex + 1}/${item.slides.length}`;
+    hasNav = item.slides.length > 1;
+    lightboxSlides.innerHTML = item.slides
+      .map(
+        (s, i) => `
+        <button type="button" class="slide-pill ${i === activeSlideIndex ? "is-active" : ""}" data-slide-idx="${i}">
+          ${escapeHtml(s.label[currentLang])}
+        </button>
+      `
+      )
+      .join("");
   } else {
-    const idx = CERTIFICATES.findIndex((c) => c.id === item.id) + 1;
+    const pool =
+      currentCertFilter === "all"
+        ? CERTIFICATES
+        : CERTIFICATES.filter((c) => c.group === currentCertFilter);
+    const idx = pool.findIndex((c) => c.id === item.id) + 1;
     lightboxCounter.textContent =
       currentLang === "id"
-        ? `Sertifikat ${idx}/${CERTIFICATES.length}`
-        : `Certificate ${idx}/${CERTIFICATES.length}`;
+        ? `Sertifikat ${idx}/${pool.length}`
+        : `Certificate ${idx}/${pool.length}`;
+    hasNav = pool.length > 1;
+    lightboxSlides.innerHTML = pool
+      .map(
+        (c, i) => `
+        <button type="button" class="slide-pill ${c.id === item.id ? "is-active" : ""}" data-modal-cert-id="${c.id}">
+          ${i + 1}. ${escapeHtml(c.category[currentLang])}
+        </button>
+      `
+      )
+      .join("");
   }
 
-  const hasMultiple = item.slides.length > 1;
-  lightboxPrev.style.display = hasMultiple ? "inline-flex" : "none";
-  lightboxNext.style.display = hasMultiple ? "inline-flex" : "none";
-
-  lightboxSlides.innerHTML = item.slides
-    .map(
-      (s, i) => `
-      <button type="button" class="slide-pill ${i === activeSlideIndex ? "is-active" : ""}" data-slide-idx="${i}">
-        ${escapeHtml(s.label[currentLang])}
-      </button>
-    `
-    )
-    .join("");
+  lightboxPrev.style.display = hasNav ? "inline-flex" : "none";
+  lightboxNext.style.display = hasNav ? "inline-flex" : "none";
 }
 
 function renderModalContent() {
@@ -1163,6 +1199,20 @@ document.addEventListener("click", async (e) => {
     return;
   }
 
+  const modalCertPill = e.target.closest("[data-modal-cert-id]");
+  if (modalCertPill) {
+    const nextId = modalCertPill.getAttribute("data-modal-cert-id");
+    const nextCert = CERTIFICATES.find((c) => c.id === nextId);
+    if (nextCert) {
+      activeModalItem = nextCert;
+      selectedCertId = nextCert.id;
+      activeSlideIndex = 0;
+      renderCertificates();
+      renderModalContent();
+    }
+    return;
+  }
+
   const jumpBtn = e.target.closest("[data-jump-section]");
   if (jumpBtn) {
     const secId = jumpBtn.getAttribute("data-jump-section");
@@ -1206,6 +1256,9 @@ document.addEventListener("click", async (e) => {
   if (selectCertBtn) {
     selectedCertId = selectCertBtn.getAttribute("data-select-cert");
     renderCertificates();
+    if (window.innerWidth < 1024) {
+      certSpotlight.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
     return;
   }
 
@@ -1276,14 +1329,32 @@ lightboxDiscussBtn.addEventListener("click", () => {
   document.getElementById("section_contact").scrollIntoView({ behavior: "smooth" });
 });
 
-lightboxPrev.addEventListener("click", () => setSlide(activeSlideIndex - 1));
-lightboxNext.addEventListener("click", () => setSlide(activeSlideIndex + 1));
+lightboxPrev.addEventListener("click", () => {
+  if (isActiveCertificate()) {
+    stepCertificateModal(-1);
+  } else {
+    setSlide(activeSlideIndex - 1);
+  }
+});
+lightboxNext.addEventListener("click", () => {
+  if (isActiveCertificate()) {
+    stepCertificateModal(1);
+  } else {
+    setSlide(activeSlideIndex + 1);
+  }
+});
 lightboxClose.addEventListener("click", closeModal);
 
 document.addEventListener("keydown", (e) => {
   if (lightbox.open) {
-    if (e.key === "ArrowLeft") setSlide(activeSlideIndex - 1);
-    if (e.key === "ArrowRight") setSlide(activeSlideIndex + 1);
+    if (e.key === "ArrowLeft") {
+      if (isActiveCertificate()) stepCertificateModal(-1);
+      else setSlide(activeSlideIndex - 1);
+    }
+    if (e.key === "ArrowRight") {
+      if (isActiveCertificate()) stepCertificateModal(1);
+      else setSlide(activeSlideIndex + 1);
+    }
     return;
   }
   if (e.key === "Escape" && !offcanvasDrawer.hidden) {
@@ -1293,34 +1364,7 @@ document.addEventListener("keydown", (e) => {
 
 langToggle.addEventListener("click", () => {
   currentLang = currentLang === "id" ? "en" : "id";
-  // Anti-copy friction only on protected artwork previews
-const protectToast = document.getElementById("protect-toast");
-let protectToastTimer = null;
-
-function showProtectNotice() {
-  if (!protectToast) return;
-  protectToast.textContent = t("protect_msg");
-  protectToast.hidden = false;
-  clearTimeout(protectToastTimer);
-  protectToastTimer = setTimeout(() => {
-    protectToast.hidden = true;
-  }, 2400);
-}
-
-document.addEventListener("contextmenu", (e) => {
-  if (e.target.closest(".protected-media")) {
-    e.preventDefault();
-    showProtectNotice();
-  }
-});
-
-document.addEventListener("dragstart", (e) => {
-  if (e.target.closest(".protected-media")) {
-    e.preventDefault();
-  }
-});
-
-renderAll();
+  renderAll();
 });
 
 softwareSearch.addEventListener("input", () => {
