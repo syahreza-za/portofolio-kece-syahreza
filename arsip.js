@@ -12,10 +12,10 @@ const ARCHIVE_I18N = {
     nav_apps: "Aplikasi",
     nav_contact: "Kontak",
     back_home_btn: "← Beranda",
-    archive_eyebrow: "ARSIP VISUAL TERVERIFIKASI",
-    archive_title: "Semua Karya & Dieline dalam Satu Ruang",
+    archive_eyebrow: "ARSIP KARYA",
+    archive_title: "Arsip Lengkap Karya & Dieline",
     archive_lead:
-      "Jelajahi seluruh tampilan individual dari 28 proyek visual dan 8 sertifikat resmi: mulai dari mockup kemasan 3D, pola garis pond cetak datar, koleksi 10 stiker UMKM, kampanye kalender 2027, hingga katalog amplop offset.",
+      "Kumpulan seluruh tampilan satuan dari 28 proyek desain dan 8 sertifikat, mulai dari mockup kotak 3D, pola cetak datar, stiker UMKM, kalender, sampai amplop.",
     archive_stat_label: "Tampilan Ber-Watermark",
     protection_note:
       "Seluruh gambar di arsip ini beresolusi pratinjau web dan memiliki watermark permanen syahreza.com. File cetak bersih 300 DPI hanya diserahkan kepada klien resmi.",
@@ -44,10 +44,10 @@ const ARCHIVE_I18N = {
     nav_apps: "Apps",
     nav_contact: "Contact",
     back_home_btn: "← Home",
-    archive_eyebrow: "VERIFIED VISUAL ARCHIVE",
-    archive_title: "Every Artwork & Print Dieline in One Space",
+    archive_eyebrow: "WORK ARCHIVE",
+    archive_title: "Full Archive of Works & Dielines",
     archive_lead:
-      "Browse every individual plate from 28 visual projects and 8 official certificates: 3D packaging mockups, flat cut-and-crease dielines, 10 SME bakery stickers, 2027 calendar campaigns, and offset envelope catalogs.",
+      "All individual images from 28 design projects and 8 certificates, including 3D box mockups, flat print dielines, SME stickers, calendars, and envelopes.",
     archive_stat_label: "Watermarked Plates",
     protection_note:
       "All preview images here are web-resolution and carry a permanent syahreza.com watermark. Clean 300 DPI print files are delivered exclusively to official clients.",
