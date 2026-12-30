@@ -281,32 +281,26 @@ const SERVICES = [
 const EXPERTISE_TRACKS = [
   {
     name: { id: "Desain Kemasan & Dieline", en: "Packaging & Box Dielines" },
-    scope: { id: "18 PROYEK", en: "18 PROJECTS" },
     width: 82,
   },
   {
     name: { id: "Desain Cetak & Kalender", en: "Print & Calendar Design" },
-    scope: { id: "6 PROYEK", en: "6 PROJECTS" },
     width: 76,
   },
   {
     name: { id: "Branding, Merch & Stiker", en: "Branding, Merch & Stickers" },
-    scope: { id: "4 PAKET · 10 STIKER", en: "4 SETS · 10 STICKERS" },
     width: 74,
   },
   {
     name: { id: "Pengembangan Web & Aplikasi", en: "Web & App Development" },
-    scope: { id: "12 REPO GITHUB", en: "12 GITHUB REPOS" },
     width: 70,
   },
   {
     name: { id: "UI/UX & Konten Media Sosial", en: "UI/UX & Social Media" },
-    scope: { id: "GDG MMU · PKL 6 BLN", en: "GDG MMU · 6-MO INTERN" },
     width: 68,
   },
   {
     name: { id: "Dasar Linux & Database SQL", en: "Linux & SQL Basics" },
-    scope: { id: "HUAWEI HCIA V1.0", en: "HUAWEI HCIA V1.0" },
     width: 58,
   },
 ];
@@ -616,11 +610,8 @@ function renderExpertise() {
   expertiseGrid.innerHTML = EXPERTISE_TRACKS.map(
     (track) => `
       <div class="skill-bar-item">
-        <div class="skill-bar-top">
-          <h3 class="skill-bar-name">${escapeHtml(track.name[currentLang])}</h3>
-          <span class="skill-bar-scope">${escapeHtml(track.scope[currentLang])}</span>
-        </div>
-        <div class="skill-bar-track" role="img" aria-label="${escapeHtml(track.name[currentLang])}: ${escapeHtml(track.scope[currentLang])}">
+        <h3 class="skill-bar-name">${escapeHtml(track.name[currentLang])}</h3>
+        <div class="skill-bar-track" role="img" aria-label="${escapeHtml(track.name[currentLang])}">
           <div class="skill-bar-fill" style="width: ${track.width}%"></div>
         </div>
       </div>
@@ -712,7 +703,6 @@ function renderCertificates() {
             ${selected ? `<span class="cert-active-badge">${escapeHtml(t("cert_active_badge"))}</span>` : ""}
           </button>
           <div class="cert-row-actions">
-            <button type="button" class="subtle-btn" data-select-cert="${cert.id}" aria-pressed="${String(selected)}">${escapeHtml(selected ? t("cert_active_badge") : t("cert_select_btn"))}</button>
             <button type="button" class="subtle-btn" data-open-modal="${cert.id}">${escapeHtml(t("cert_view_btn"))}</button>
             <button type="button" class="subtle-btn" data-copy-cert="${escapeHtml(cert.code)}">
               <span>${escapeHtml(t("copy_id"))}</span>
