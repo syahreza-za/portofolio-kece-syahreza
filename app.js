@@ -280,34 +280,34 @@ const SERVICES = [
 // Factual scope progress bars (zero fabricated years or invented percentages)
 const EXPERTISE_TRACKS = [
   {
-    name: { id: "Desain Kemasan 3D & Dieline Cetak", en: "3D Packaging & Print Dielines" },
-    scope: { id: "18 PROYEK · 300 DPI", en: "18 PROJECTS · 300 DPI" },
-    width: 96,
-  },
-  {
-    name: { id: "Pengembangan Aplikasi Lintas Platform", en: "Cross-Platform App Engineering" },
-    scope: { id: "12 REPO GITHUB", en: "12 GITHUB REPOS" },
-    width: 90,
-  },
-  {
-    name: { id: "Kampanye Cetak, Kalender & Editorial", en: "Print Campaigns, Calendars & Editorial" },
-    scope: { id: "6 STUDI KASUS", en: "6 CASE STUDIES" },
-    width: 84,
-  },
-  {
-    name: { id: "Identitas Brand, Merch & Stiker UMKM", en: "Brand Identity, Merch & SME Labels" },
-    scope: { id: "4 PAKET · 10 STIKER", en: "4 SUITES · 10 LABELS" },
+    name: { id: "Desain Kemasan & Dieline", en: "Packaging & Box Dielines" },
+    scope: { id: "18 PROYEK", en: "18 PROJECTS" },
     width: 82,
   },
   {
-    name: { id: "UI/UX, Web & Produksi Konten Agensi", en: "UI/UX, Web & Agency Media Production" },
-    scope: { id: "GDG MMU · PKL 6 BLN", en: "GDG MMU · 6-MO INTERN" },
-    width: 80,
+    name: { id: "Desain Cetak & Kalender", en: "Print & Calendar Design" },
+    scope: { id: "6 PROYEK", en: "6 PROJECTS" },
+    width: 76,
   },
   {
-    name: { id: "Sistem Operasi Linux & Basis Data SQL", en: "Linux OS & Relational Database" },
+    name: { id: "Branding, Merch & Stiker", en: "Branding, Merch & Stickers" },
+    scope: { id: "4 PAKET · 10 STIKER", en: "4 SETS · 10 STICKERS" },
+    width: 74,
+  },
+  {
+    name: { id: "Pengembangan Web & Aplikasi", en: "Web & App Development" },
+    scope: { id: "12 REPO GITHUB", en: "12 GITHUB REPOS" },
+    width: 70,
+  },
+  {
+    name: { id: "UI/UX & Konten Media Sosial", en: "UI/UX & Social Media" },
+    scope: { id: "GDG MMU · PKL 6 BLN", en: "GDG MMU · 6-MO INTERN" },
+    width: 68,
+  },
+  {
+    name: { id: "Dasar Linux & Database SQL", en: "Linux & SQL Basics" },
     scope: { id: "HUAWEI HCIA V1.0", en: "HUAWEI HCIA V1.0" },
-    width: 76,
+    width: 58,
   },
 ];
 
